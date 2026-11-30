@@ -1,0 +1,333 @@
+/* Interiors — free-form photo collage over a sticky watermark */
+
+.tone-shift .interiors,
+.tone-shift .amenity-panels,
+.tone-shift .refinement {
+  background: transparent;
+}
+
+.interiors {
+  font-family: var(--font-dm-sans), "DM Sans", Arial, sans-serif;
+  background: var(--ink);
+  color: #fff;
+  padding: 8vw 0 14vw;
+}
+
+.interiors h2,
+.interiors p,
+.interiors figure {
+  margin: 0;
+}
+
+.interiors>h2 {
+  max-width: 80vw;
+  margin: 0 auto 10vw;
+  text-align: center;
+  text-wrap: balance;
+  text-transform: capitalize;
+  font-size: 4.1vw;
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: 0.02em;
+}
+
+.interior-stage {
+  position: relative;
+  height: 163vw;
+}
+
+.interior-watermark {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.interior-watermark>span {
+  position: sticky;
+  top: calc(50vh - 15vw);
+  display: block;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: 14.5vw;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  color: rgb(255 255 255 / 0.05);
+  user-select: none;
+}
+
+.interior-photo {
+  position: absolute;
+  z-index: 1;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  aspect-ratio: var(--ratio);
+  border-radius: 1.8vw;
+  overflow: hidden;
+}
+
+.interior-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Frosted name card — expands on hover to reveal size + gallery button */
+.interior-card {
+  position: absolute;
+  top: 2.1vw;
+  left: 2.1vw;
+  width: 15.5vw;
+  padding: 0 1.1vw;
+  border-radius: 0.8vw;
+  background: rgb(255 255 255 / 0.32);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink);
+  transition: background-color 0.4s ease;
+}
+
+.interior-card__name {
+  display: flex;
+  align-items: center;
+  height: 3.5vw;
+  font-size: 1.3vw;
+}
+
+.interior-card__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.interior-card__inner {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5vw;
+}
+
+.interior-card__size {
+  display: flex;
+  align-items: center;
+  gap: 0.6vw;
+  font-size: 1vw;
+}
+
+.interior-card__size svg {
+  width: 1.1vw;
+  height: 1.1vw;
+}
+
+.interior-card__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.8vw;
+  white-space: nowrap;
+  margin-bottom: 1vw;
+  padding: 0.35vw 0.35vw 0.35vw 1.1vw;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.3vw;
+  cursor: pointer;
+}
+
+.interior-card__button>span {
+  display: grid;
+  place-items: center;
+  width: 2.4vw;
+  height: 2.4vw;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  transition: transform 0.3s ease;
+}
+
+.interior-card__button svg {
+  width: 1.3vw;
+  height: 1.3vw;
+}
+
+.interior-card__button:hover>span {
+  transform: translateX(3px);
+}
+
+.interior-photo:hover .interior-card,
+.interior-photo:focus-within .interior-card {
+  background: rgb(220 214 206 / 0.45);
+}
+
+.interior-photo:hover .interior-card__more,
+.interior-photo:focus-within .interior-card__more {
+  grid-template-rows: 1fr;
+}
+
+.interior-copy {
+  position: absolute;
+  z-index: 1;
+  font-size: 1.3vw;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+}
+
+.interior-copy--1 {
+  left: 5vw;
+  top: 31.7vw;
+  width: 36vw;
+}
+
+.interior-copy--2 {
+  left: 5.1vw;
+  top: 94.6vw;
+  width: 40vw;
+}
+
+.interior-copy--3 {
+  left: 68.2vw;
+  top: 154.9vw;
+  width: 26.8vw;
+}
+
+.ant-modal .gallery-dialog {
+  background: var(--ink);
+  color: #fff;
+  border-radius: 0;
+  padding: 3vw;
+}
+
+.gallery-dialog .ant-modal-header {
+  display: none;
+}
+
+.gallery-dialog .ant-modal-close {
+  color: #fff;
+}
+
+.gallery-dialog__image {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .interiors {
+    padding: 18vw var(--layout-gutter);
+  }
+
+  .interiors>h2 {
+    max-width: 100%;
+    font-size: 7vw;
+    margin-bottom: 12vw;
+  }
+
+  .interior-stage {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10vw;
+  }
+
+  .interior-watermark>span {
+    top: calc(50vh - 30vw);
+    font-size: 24vw;
+  }
+
+  .interior-photo,
+  .interior-copy {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+  }
+
+  .interior-photo {
+    border-radius: 5vw;
+  }
+
+  .interior-copy {
+    font-size: 3.8vw;
+  }
+
+  .interior-copy--1 {
+    order: 1;
+  }
+
+  .interior-photo:nth-of-type(2),
+  .interior-photo:nth-of-type(3) {
+    order: 2;
+  }
+
+  .interior-copy--2 {
+    order: 3;
+  }
+
+  .interior-photo:nth-of-type(4),
+  .interior-photo:nth-of-type(5) {
+    order: 4;
+  }
+
+  .interior-copy--3 {
+    order: 5;
+  }
+
+  .interior-card {
+    top: 4vw;
+    left: 4vw;
+    width: 46vw;
+    padding: 0 3vw;
+    border-radius: 2.5vw;
+  }
+
+  .interior-card__name {
+    height: 10vw;
+    font-size: 3.8vw;
+  }
+
+  .interior-card__inner {
+    gap: 3vw;
+  }
+
+  .interior-card__size {
+    gap: 2vw;
+    font-size: 3vw;
+  }
+
+  .interior-card__size svg {
+    width: 3.5vw;
+    height: 3.5vw;
+  }
+
+  .interior-card__button {
+    gap: 5vw;
+    margin-bottom: 3vw;
+    padding: 1vw 1vw 1vw 3.5vw;
+    font-size: 3.6vw;
+  }
+
+  .interior-card__button>span {
+    width: 7vw;
+    height: 7vw;
+  }
+
+  .interior-card__button svg {
+    width: 3.8vw;
+    height: 3.8vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .interior-card,
+  .interior-card__more {
+    transition-duration: 0.01ms;
+  }
+}

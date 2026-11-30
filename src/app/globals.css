@@ -1,0 +1,800 @@
+@import "tailwindcss";
+
+:root {
+  --sand: #e0d4c6;
+  --ink: #1c1b1a;
+  --mist: #f3f3f3;
+  --night: #161616;
+  --forest: #0f3b2c;
+  --footer-h: 60vh;
+  --layout-gutter: max(1.25rem, 5vw);
+  --header-h: calc(max(3.5rem, calc(var(--u) * 5)) - 4px);
+  --u: 1vw;
+}
+
+@theme inline {
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-mist: var(--mist);
+  --color-night: var(--night);
+  --color-forest: var(--forest);
+  --font-sans: var(--font-inter), Arial, Helvetica, sans-serif;
+  --breakpoint-lg: 1025px;
+
+  --animate-accordion-down: accordion-down 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-up: accordion-up 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+  @keyframes accordion-down {
+    from { height: 0; }
+    to { height: var(--radix-accordion-content-height); }
+  }
+  @keyframes accordion-up {
+    from { height: var(--radix-accordion-content-height); }
+    to { height: 0; }
+  }
+}
+
+@layer components {
+  .layout-shell {
+    box-sizing: border-box;
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: var(--layout-gutter);
+  }
+
+  .hero-booking {
+    font-size: 16px;
+  }
+
+  @media (min-width: 960px) {
+    .hero-booking {
+      font-size: max(14px, calc(var(--u) * 1.111));
+    }
+  }
+
+  .hero-booking .hero-booking-control {
+    font-size: 0.9375em;
+  }
+
+  /* Ant Design sets px font sizes on its inputs; follow the bar's scale instead. */
+  .hero-booking .hero-booking-control .ant-input,
+  .hero-booking .hero-booking-control .ant-input-affix-wrapper,
+  .hero-booking .hero-booking-control .ant-picker,
+  .hero-booking .hero-booking-control .ant-picker-input > input {
+    font-size: inherit !important;
+  }
+
+  .hero-booking .hero-booking-date.ant-picker {
+    min-width: 0;
+  }
+
+  .hero-booking .hero-booking-date .ant-picker-input {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.2em;
+  }
+
+  .hero-booking .hero-booking-date .ant-picker-input > input {
+    width: auto !important;
+    min-width: 7.25em;
+    overflow: visible;
+    text-overflow: clip;
+    flex: 1 1 auto;
+  }
+
+  .hero-booking .hero-booking-date .ant-picker-clear {
+    flex-shrink: 0;
+    margin-inline-end: 0;
+  }
+
+  /* AutoComplete uses Select (customize input) — ant sets pointer on the shell. */
+  .hero-booking .hero-booking-location-autocomplete.ant-select,
+  .hero-booking .hero-booking-location-autocomplete.ant-select-customize,
+  .hero-booking .hero-booking-location-autocomplete .ant-select-content,
+  .hero-booking .hero-booking-location-autocomplete .ant-select-input,
+  .hero-booking .hero-booking-location-autocomplete .ant-select-selector,
+  .hero-booking .hero-booking-location-autocomplete .ant-select-selection-search,
+  .hero-booking .hero-booking-location-autocomplete .ant-select-selection-search-input,
+  .hero-booking .hero-booking-location-input,
+  .hero-booking .hero-booking-location-input input,
+  .hero-booking .hero-booking-location-autocomplete .ant-input-affix-wrapper,
+  .hero-booking
+    .hero-booking-location-autocomplete
+    .ant-input-affix-wrapper
+    input,
+  .hero-booking .hero-booking-field--location .hero-booking-control {
+    cursor: text !important;
+  }
+
+  .hero-booking .hero-booking-location-input .ant-input-clear-icon,
+  .hero-booking .hero-booking-location-autocomplete .ant-select-clear {
+    cursor: pointer !important;
+  }
+
+  .hero-booking .ant-picker,
+  .hero-booking .ant-picker-input,
+  .hero-booking .ant-picker-input > input,
+  .hero-booking .ant-picker-clear {
+    cursor: pointer !important;
+  }
+
+  .hero-action {
+    cursor: pointer;
+    transform: translate3d(0, 0, 0);
+    transition:
+      transform 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+      box-shadow 0.55s cubic-bezier(0.65, 0, 0.35, 1),
+      background-color 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+      border-color 0.45s cubic-bezier(0.65, 0, 0.35, 1),
+      color 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .hero-action:hover {
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .hero-action:active {
+    transform: translate3d(0, -1px, 0);
+    transition-duration: 0.22s;
+  }
+
+  .hero-action:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--forest) 55%, transparent);
+    outline-offset: 3px;
+  }
+
+  .hero-action__icon {
+    transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .hero-action:hover .hero-action__icon {
+    transform: translateX(0.2em);
+  }
+
+  .hero-action--media:hover .hero-action__icon {
+    transform: translateX(0) scale(1.08);
+  }
+
+  .hero-action--primary:hover {
+    box-shadow:
+      0 10px 28px -10px rgba(15, 59, 44, 0.55),
+      0 2px 6px -2px rgba(15, 59, 44, 0.2);
+  }
+
+  .hero-action--secondary:hover {
+    border-color: color-mix(in srgb, var(--ink) 18%, #fff);
+    background-color: #fafafa;
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.14);
+  }
+
+  .hero-action--submit:hover {
+    box-shadow:
+      0 10px 28px -10px rgba(15, 59, 44, 0.55),
+      0 2px 6px -2px rgba(15, 59, 44, 0.2);
+  }
+
+  .hero-action--stepper {
+    transition-duration: 0.4s;
+  }
+
+  .hero-action--stepper:hover {
+    transform: translate3d(0, -1px, 0);
+    box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero-action--stepper:active {
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Scale hover (See prices + hero CTAs; lift clips inside overflow-hidden cards). */
+  .hero-booking .hero-action:hover,
+  .hero-cta-row .hero-action:hover {
+    transform: scale(1.04);
+  }
+
+  .hero-booking .hero-action:active,
+  .hero-cta-row .hero-action:active {
+    transform: scale(0.98);
+    transition-duration: 0.22s;
+  }
+
+  .hero-booking .hero-action--stepper:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero-booking .hero-action--stepper:active {
+    transform: scale(0.96);
+  }
+
+  .hero-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .hero-cta--forest::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      transparent 48%
+    );
+  }
+
+  .hero-cta--forest::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      105deg,
+      transparent 36%,
+      rgba(255, 255, 255, 0.22) 50%,
+      transparent 64%
+    );
+    transform: translate3d(-130%, 0, 0);
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .hero-cta--forest:hover::after,
+  .hero-cta--forest:focus-visible::after {
+    transform: translate3d(130%, 0, 0);
+  }
+
+  .hero-cta__inner {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+    white-space: nowrap;
+  }
+
+  @keyframes hero-video-glow {
+    0%,
+    100% {
+      box-shadow:
+        0 1px 6px rgba(0, 0, 0, 0.06),
+        0 0 0 0 rgba(15, 59, 44, 0);
+      border-color: rgba(15, 59, 44, 0.18);
+    }
+    50% {
+      box-shadow:
+        0 6px 22px -8px rgba(15, 59, 44, 0.22),
+        0 0 0 5px rgba(15, 59, 44, 0.07);
+      border-color: rgba(15, 59, 44, 0.42);
+    }
+  }
+
+  @keyframes hero-video-icon-pulse {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+
+  .hero-cta--video {
+    border-color: rgba(15, 59, 44, 0.22);
+    animation: hero-video-glow 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+
+  .hero-cta--video .hero-action__icon {
+    color: var(--forest);
+    animation: hero-video-icon-pulse 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  }
+
+  .hero-cta--video:hover,
+  .hero-cta--video:focus-visible {
+    animation: none;
+    border-color: color-mix(in srgb, var(--ink) 18%, #fff);
+  }
+
+  .hero-cta--video:hover .hero-action__icon,
+  .hero-cta--video:focus-visible .hero-action__icon {
+    animation: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-action,
+    .hero-action__icon {
+      transition-duration: 0.01ms !important;
+    }
+
+    .hero-action:hover,
+    .hero-action:active,
+    .hero-booking .hero-action:hover,
+    .hero-booking .hero-action:active,
+    .hero-cta-row .hero-action:hover,
+    .hero-cta-row .hero-action:active,
+    .hero-booking .hero-action--stepper:hover,
+    .hero-booking .hero-action--stepper:active {
+      transform: none;
+    }
+
+    .hero-action:hover .hero-action__icon {
+      transform: none;
+    }
+
+    .hero-cta--forest::after {
+      display: none;
+    }
+
+    .hero-cta--video,
+    .hero-cta--video .hero-action__icon {
+      animation: none !important;
+    }
+  }
+
+  .site-header {
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      backdrop-filter 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Frosted nav — image bleeds through, heavy blur, no milky panel */
+  .site-header--frost {
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    background: rgb(255 255 255 / 0.1);
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    backdrop-filter: blur(28px) saturate(160%);
+  }
+
+  .site-header--frost-light {
+    border-bottom-color: rgb(0 0 0 / 0.06);
+    background: rgb(255 255 255 / 0.58);
+    -webkit-backdrop-filter: blur(22px) saturate(125%);
+    backdrop-filter: blur(22px) saturate(125%);
+  }
+
+  .header-search--frost {
+    border-color: rgb(255 255 255 / 0.22);
+    background: rgb(255 255 255 / 0.14);
+    box-shadow: none;
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+  }
+
+  .header-search--frost-light {
+    border-color: rgb(15 59 44 / 0.12);
+    background: rgb(255 255 255 / 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  .site-header[data-hidden="true"] {
+    pointer-events: none;
+    transform: translate3d(0,
+        calc(-100% - env(safe-area-inset-top, 0px)),
+        0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-header {
+      transition-duration: 0.01ms;
+    }
+  }
+
+  .header-nav-link {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .header-nav-label {
+    position: relative;
+    display: inline-block;
+  }
+
+  .header-nav-label::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    bottom: -0.45em;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition:
+      transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.2s ease;
+    pointer-events: none;
+  }
+
+  .header-nav-link:hover .header-nav-label::after,
+  .header-nav-link:focus-visible .header-nav-label::after {
+    opacity: 1;
+    transform: scaleX(1);
+    transform-origin: left center;
+    transition:
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.12s ease;
+  }
+
+  .header-nav-link:not(:hover):not(:focus-visible) .header-nav-label::after {
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition:
+      transform 0.38s cubic-bezier(0.4, 0, 0.6, 1),
+      opacity 0.22s ease 0.08s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header-nav-label::after {
+      transition-duration: 0.01ms;
+    }
+  }
+
+  .section-y {
+    padding-block: clamp(3rem, calc(var(--u) * 8), 7.5rem);
+  }
+
+  .section-y-lg {
+    padding-block: clamp(3.5rem, calc(var(--u) * 10), 9rem);
+  }
+
+  .section-y-md {
+    padding-block: clamp(2.5rem, calc(var(--u) * 6), 6rem);
+  }
+
+  .section-y-sm {
+    padding-block: clamp(2rem, calc(var(--u) * 5), 5rem);
+  }
+
+  .hero-booking .ant-input,
+  .hero-booking .ant-picker,
+  .hero-booking .ant-picker .ant-picker-input>input {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .hero-booking .ant-input:hover,
+  .hero-booking .ant-input:focus,
+  .hero-booking .ant-input:focus-within,
+  .hero-booking .ant-input-focused,
+  .hero-booking .ant-picker:hover,
+  .hero-booking .ant-picker-focused,
+  .hero-booking .ant-picker:focus,
+  .hero-booking .ant-picker:focus-within,
+  .hero-booking .ant-picker-outlined:focus-within {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .hero-booking .ant-input::selection,
+  .hero-booking .ant-picker-input>input::selection {
+    background: rgb(15 59 44 / 0.14);
+    color: var(--ink);
+  }
+
+  .hero-booking-field.ant-picker .ant-picker-input>input::placeholder,
+  .hero-booking-field.ant-input::placeholder,
+  .hero-booking .hero-booking-location-input input::placeholder {
+    color: #6b7280;
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+    opacity: 1;
+  }
+
+  .hero-booking-field.ant-input:not(:placeholder-shown),
+  .hero-booking-field.ant-picker .ant-picker-input>input:not(:placeholder-shown) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .hero-booking .ant-input-affix-wrapper {
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .hero-booking .hero-booking-field--location .hero-booking-control {
+    overflow: hidden;
+  }
+
+  .hero-booking .hero-booking-location-autocomplete,
+  .hero-booking .hero-booking-location-autocomplete.ant-select-customize {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-booking .hero-booking-location-autocomplete .ant-select-content,
+  .hero-booking .hero-booking-location-autocomplete .ant-select-input {
+    flex: 1 1 0%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-booking .hero-booking-location-input,
+  .hero-booking .hero-booking-location-input.ant-input-affix-wrapper {
+    flex: 1 1 0%;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .hero-booking .hero-booking-location-input.ant-input-affix-wrapper {
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-booking .hero-booking-location-input input,
+  .hero-booking .hero-booking-location-autocomplete input {
+    flex: 1 1 0%;
+    width: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero-booking .hero-booking-location-input input:focus {
+    text-overflow: clip;
+  }
+
+  .hero-booking
+    .hero-booking-location-input.ant-input-affix-wrapper
+    > input.ant-input {
+    flex: 1 1 0% !important;
+    width: 0 !important;
+    min-width: 0 !important;
+  }
+
+  .hero-booking .hero-booking-location-input.ant-input-affix-wrapper,
+  .hero-booking .hero-booking-location-input.ant-input-affix-wrapper:hover,
+  .hero-booking .hero-booking-location-input.ant-input-affix-wrapper-focused,
+  .hero-booking .hero-booking-location-input.ant-input,
+  .hero-booking .hero-booking-location-input.ant-input:hover,
+  .hero-booking .hero-booking-location-input.ant-input:focus,
+  .hero-booking .hero-booking-location-input.ant-input:focus-within {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding-inline: 0 !important;
+  }
+
+  .hero-booking .hero-booking-location-input:not(:placeholder-shown) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* Location clear: same hover reveal as DatePicker */
+  .hero-booking .hero-booking-location-input .ant-input-clear-icon {
+    opacity: 0;
+    transition: opacity 0.2s ease, color 0.2s ease;
+    pointer-events: none;
+  }
+
+  .hero-booking .hero-booking-location-input:hover .ant-input-clear-icon,
+  .hero-booking .hero-booking-location-input.ant-input-affix-wrapper-focused
+    .ant-input-clear-icon {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Keep AutoComplete select chrome clear hidden; Input uses ant default allowClear */
+  .hero-booking .ant-select-clear {
+    display: none !important;
+  }
+
+  /* Split rows: vertical rule sits below labels (mobile) */
+  .hero-booking .split-col-divider {
+    position: relative;
+  }
+
+  @media (min-width: 480px) and (max-width: 959px) {
+    .hero-booking .split-col-divider::after {
+      pointer-events: none;
+      content: "";
+      position: absolute;
+      top: 2.65rem;
+      right: 0;
+      bottom: 0.85rem;
+      width: 1px;
+      background: rgb(229 229 229 / 0.95);
+    }
+  }
+
+  /* Video modal portaled to body — above header + floating booking bar */
+  body .modal-video {
+    z-index: 1000000 !important;
+  }
+
+  .hero-video-modal-mask {
+    backdrop-filter: blur(6px);
+    background: rgb(0 0 0 / 0.72) !important;
+  }
+
+  .hero-video-modal-content.ant-modal-content {
+    padding: 0.65rem 0.65rem 0.85rem !important;
+    border-radius: 14px !important;
+    background: #0a0a0a !important;
+    box-shadow: 0 28px 80px -24px rgb(0 0 0 / 0.65) !important;
+  }
+
+  .hero-video-modal-content .ant-modal-close {
+    top: 0.35rem !important;
+    inset-inline-end: 0.35rem !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .hero-video-modal-content .ant-modal-body {
+    padding: 0 !important;
+  }
+
+  .hero-booking-dropdown {
+    --picker-forest-soft: #e8f0ed;
+  }
+
+  .hero-booking-locations.ant-select-dropdown {
+    border-radius: 12px !important;
+    padding: 8px 6px !important;
+    box-shadow: 0 18px 50px -22px rgb(15 23 42 / 0.28) !important;
+    z-index: 1200 !important;
+  }
+
+  .hero-booking-locations .ant-select-item {
+    border-radius: 10px !important;
+    padding: 8px 10px !important;
+    min-height: 3.75rem !important;
+    width: 100% !important;
+  }
+
+  .hero-booking-locations .ant-select-item-option-content {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .hero-booking-locations .ant-select-item-option-active {
+    background: #f5f2ed !important;
+  }
+
+  .hero-booking-locations .ant-select-item-option-selected {
+    background: var(--picker-forest-soft) !important;
+    font-weight: inherit !important;
+  }
+
+  .hero-booking-locations .hero-booking-location-empty {
+    padding: 1rem 1.1rem;
+    text-align: center;
+  }
+
+  .hero-booking-locations .ant-select-item-empty {
+    padding: 0 !important;
+    min-height: auto !important;
+  }
+
+  .hero-booking-dropdown .ant-picker-panel-container {
+    border-radius: 12px !important;
+    box-shadow: 0 16px 48px -20px rgb(15 59 44 / 0.35) !important;
+  }
+
+  /* Calendar: selected + hover */
+  .hero-booking-dropdown .ant-picker-cell-in-view.ant-picker-cell-selected .ant-picker-cell-inner,
+  .hero-booking-dropdown .ant-picker-cell-selected .ant-picker-cell-inner {
+    background: var(--forest) !important;
+    color: #fff !important;
+  }
+
+  .hero-booking-dropdown .ant-picker-cell:hover:not(.ant-picker-cell-selected) .ant-picker-cell-inner {
+    background: var(--picker-forest-soft) !important;
+  }
+
+  .hero-booking-dropdown .ant-picker-cell-today .ant-picker-cell-inner::before {
+    border-color: var(--forest) !important;
+  }
+
+  .hero-booking-dropdown .ant-picker-header-view {
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  .hero-booking-dropdown .ant-picker-header button:hover {
+    color: var(--forest) !important;
+  }
+
+  /* Time panel: match forest (not default gray) */
+  .hero-booking-dropdown .ant-picker-time-panel-column>li.ant-picker-time-panel-cell-selected .ant-picker-time-panel-cell-inner,
+  .hero-booking-dropdown li.ant-picker-time-panel-cell-selected .ant-picker-time-panel-cell-inner,
+  .hero-booking-dropdown .ant-picker-time-panel-column>li[aria-selected="true"] .ant-picker-time-panel-cell-inner,
+  .hero-booking-dropdown [class*="time-panel-cell-selected"] [class*="time-panel-cell-inner"] {
+    background: var(--forest) !important;
+    color: #fff !important;
+    font-weight: 600;
+  }
+
+  .hero-booking-dropdown .ant-picker-time-panel-column>li:not(.ant-picker-time-panel-cell-selected) .ant-picker-time-panel-cell-inner:hover {
+    background: var(--picker-forest-soft) !important;
+    color: var(--ink) !important;
+  }
+
+  .hero-booking-dropdown .ant-picker-time-panel-column>li.ant-picker-time-panel-cell-selected .ant-picker-time-panel-cell-inner:hover {
+    background: var(--forest) !important;
+    color: #fff !important;
+  }
+
+  .hero-booking-dropdown .ant-picker-time-panel {
+    border-inline-start-color: rgb(0 0 0 / 0.06) !important;
+  }
+
+  .hero-booking-dropdown .ant-picker-footer .ant-picker-ok button,
+  .hero-booking-dropdown .ant-picker-ok button {
+    background: var(--forest) !important;
+    border-color: var(--forest) !important;
+  }
+
+  .hero-booking-dropdown .ant-picker-time-panel-column {
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+}
+
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: var(--header-h);
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

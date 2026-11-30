@@ -1,0 +1,94 @@
+.cta-marquee {
+  --pill-w: 30vw;
+  --pill-h: 7.3vw;
+  --pill-gap: 2vw;
+
+  background: #fff;
+  padding: 4vw 0;
+  overflow: hidden;
+  font-family: var(--font-dm-sans), "DM Sans", Arial, sans-serif;
+  color: var(--ink);
+}
+
+.cta-marquee__track {
+  display: flex;
+  width: max-content;
+  animation: cta-marquee-scroll 70s linear infinite;
+}
+
+.cta-marquee__group {
+  display: flex;
+  gap: var(--pill-gap);
+  padding-right: var(--pill-gap);
+  margin: 0;
+  list-style: none;
+}
+
+.cta-marquee__pill {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  width: var(--pill-w);
+  height: var(--pill-h);
+  border: 1px solid #ca8216;
+  border-radius: 999px;
+  font-size: 1.55vw;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Black pill slides up from the bottom */
+.cta-marquee__pill::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  transform: translateY(101%);
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.cta-marquee__pill:hover,
+.cta-marquee__pill:focus-visible {
+  color: #fff;
+}
+
+.cta-marquee__pill:hover::before,
+.cta-marquee__pill:focus-visible::before {
+  transform: translateY(0);
+}
+
+@keyframes cta-marquee-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px) {
+  .cta-marquee {
+    --pill-w: 68vw;
+    --pill-h: 16vw;
+    --pill-gap: 4vw;
+
+    padding: 10vw 0;
+  }
+
+  .cta-marquee__pill {
+    font-size: 4.2vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-marquee__track {
+    animation: none;
+  }
+
+  .cta-marquee__pill,
+  .cta-marquee__pill::before {
+    transition-duration: 0.01ms;
+  }
+}
